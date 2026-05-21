@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Resume Analyzer</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p style="text-align:center; color:gray;">
+
+            Smart Resume Screening System using NLP & Flask
+
+        </p>
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="resume">
+
+            <br><br>
+
+            <textarea name="job_description"
+                      rows="8"
+                      cols="80"
+                      placeholder="Paste Job Description Here"></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Upload Resume
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h2>ATS Score</h2>
+
+        <div class="score">
+            {{ ats_score }}%
+        </div>
+
+        <hr>
+
+        <h2>Job Match Score</h2>
+
+        <div class="score">
+            {{ match_score }}%
+        </div>
+
+        <hr>
+
+        <h2>Detected Skills</h2>
+
+        <div class="skills">
+
+            {% for skill in skills %}
+
+                <div class="skill-box">
+                    {{ skill }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <hr>
+
+        <h2>Missing Skills</h2>
+
+        <ul>
+
+            {% for skill in missing_skills %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <hr>
+
+        <h2>AI Suggestions</h2>
+
+        <ul>
+
+            {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <hr>
+
+        <h2>Resume Analysis Chart</h2>
+
+        <div style="width: 600px; margin: auto;">
+
+            <canvas id="resumeChart"></canvas>
+
+        </div>
+
+        <script>
+
+            const ctx = document.getElementById('resumeChart').getContext('2d');
+
+            const resumeChart = new Chart(ctx, {
+
+                type: 'bar',
+
+                data: {
+
+                    labels: [
+                        'ATS Score',
+                        'Match Score',
+                        'Skills Found'
+                    ],
+
+                    datasets: [{
+
+                        label: 'Resume Analysis',
+
+                        data: [
+                            {{ ats_score }},
+                            {{ match_score }},
+                            {{ skills|length }}
+                        ]
+
+                    }]
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+                            max: 100
+
+                        }
+                    }
+                }
+            });
+
+        </script>
+
+        <hr>
+
+        <a href="/download-report">
+
+            <button>
+                Download Report
+            </button>
+
+        </a>
+
+        <hr>
+
+        <h2>Extracted Resume Text</h2>
+
+        <p>{{ text }}</p>
+
+    </div>
+
+    <footer style="text-align:center;
+                   margin-top:40px;
+                   padding:20px;
+                   color:gray;">
+
+        Developed by Bhavesh Chougule
+
+    </footer>
+
+</body>
+
+</html>
