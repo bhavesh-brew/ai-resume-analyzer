@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-    <title>AI Resume Analyzer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Assistant</title>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -14,86 +17,416 @@
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>AI Resume Analyzer</h1>
+    <header class="hero">
 
-        <p style="text-align:center; color:gray;">
+        <h1>AI Career Assistant</h1>
 
-            Smart Resume Screening System using NLP & Flask
-
+        <p>
+            AI Powered Resume Screening • ATS Analysis • Career Guidance
         </p>
+
+    </header>
+
+    <!-- Upload -->
+
+    <div class="card">
+
+        <h2>Upload Resume</h2>
 
         <form action="/" method="POST" enctype="multipart/form-data">
 
-            <input type="file" name="resume">
+            <label>Select Resume (PDF)</label>
 
-            <br><br>
+            <input type="file"
+                   name="resume"
+                   required>
 
-            <textarea name="job_description"
-                      rows="8"
-                      cols="80"
-                      placeholder="Paste Job Description Here"></textarea>
+            <label>Job Description</label>
 
-            <br><br>
+            <textarea
+                name="job_description"
+                rows="8"
+                placeholder="Paste Job Description Here"></textarea>
 
             <button type="submit">
-                Upload Resume
+                Analyze Resume
             </button>
 
         </form>
 
-        <hr>
+    </div>
 
-        <h2>ATS Score</h2>
+    <!-- Resume Profile -->
 
-        <div class="score">
-            {{ ats_score }}%
+    <div class="card">
+
+        <h2>Resume Profile</h2>
+
+        <div class="profile-grid">
+
+            <div class="info-box">
+                <strong>Name</strong>
+                <p>{{ resume.name }}</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Email</strong>
+                <p>{{ resume.email }}</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Phone</strong>
+                <p>{{ resume.phone }}</p>
+            </div>
+
+            <div class="info-box">
+                <strong>LinkedIn</strong>
+                <p>{{ resume.linkedin }}</p>
+            </div>
+
+            <div class="info-box">
+                <strong>GitHub</strong>
+                <p>{{ resume.github }}</p>
+            </div>
+
         </div>
 
-        <hr>
+    </div>
 
-        <h2>Job Match Score</h2>
+    <!-- Scores -->
 
-        <div class="score">
-            {{ match_score }}%
+    <div class="score-grid">
+
+        <div class="score-card">
+
+            <h3>ATS Score</h3>
+
+            <div class="score">
+                {{ ats_score }}%
+            </div>
+
         </div>
 
-        <hr>
+        <div class="score-card">
 
-        <h2>Detected Skills</h2>
+            <h3>Career Score</h3>
 
-        <div class="skills">
+            <div class="score">
+                {{ career_score }}%
+            </div>
 
-            {% for skill in skills %}
+        </div>
 
-                <div class="skill-box">
-                    {{ skill }}
+        <div class="score-card">
+
+            <h3>Job Match</h3>
+
+            <div class="score">
+                {{ match_score }}%
+            </div>
+
+        </div>
+
+        <div class="score-card">
+
+            <h3>Completeness</h3>
+
+            <div class="score">
+                {{ completeness }}%
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Resume Checklist -->
+
+    <div class="card">
+
+        <h2>Resume Completeness Checklist</h2>
+
+        <table class="check-table">
+
+            <tr>
+
+                <th>Section</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            {% for key, value in fields.items() %}
+
+            <tr>
+
+                <td>{{ key }}</td>
+
+                <td>
+
+                    {% if value %}
+
+                        ✅ Present
+
+                    {% else %}
+
+                        ❌ Missing
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+
+            <h2>Skills</h2>
+
+            <div class="skills">
+
+                {% for skill in skills %}
+
+                    <div class="skill-box">
+
+                        {{ skill }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Projects</h2>
+
+            <ul class="modern-list">
+
+                {% for project in resume.projects %}
+
+                    <li>{{ project }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Education</h2>
+
+            <ul class="modern-list">
+
+                {% for edu in resume.education %}
+
+                    <li>{{ edu }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Experience</h2>
+
+            <ul class="modern-list">
+
+                {% for exp in resume.experience %}
+
+                    <li>{{ exp }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Certifications</h2>
+
+            <ul class="modern-list">
+
+                {% for cert in resume.certifications %}
+
+                    <li>{{ cert }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Missing Skills</h2>
+
+            <ul class="modern-list">
+
+                {% for skill in missing_skills %}
+
+                    <li>{{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Resume Strength Analysis -->
+
+<div class="card">
+
+    <h2>Resume Strength Analysis</h2>
+
+    {% for category, score in strength.items() %}
+
+        <div class="strength-item">
+
+            <div class="strength-header">
+
+                <strong>{{ category }}</strong>
+
+                <span>{{ score }}/10</span>
+
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-fill"
+                     style="width: {{ score * 10 }}%;">
+
                 </div>
 
-            {% endfor %}
+            </div>
 
         </div>
 
-        <hr>
+    {% endfor %}
 
-        <h2>Missing Skills</h2>
+</div>
 
-        <ul>
+<!-- Career Recommendation -->
 
-            {% for skill in missing_skills %}
+<div class="card">
 
-                <li>{{ skill }}</li>
+    <h2>🎯 AI Career Recommendation</h2>
 
-            {% endfor %}
+    <div class="career-grid">
 
-        </ul>
+        <div class="career-box">
 
-        <hr>
+            <h3>Best Role</h3>
+
+            <p>{{ career_recommendation["Best Role"] }}</p>
+
+        </div>
+
+        <div class="career-box">
+
+            <h3>Expected Salary</h3>
+
+            <p>{{ career_recommendation["Salary"] }}</p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Suitable Roles</h3>
+
+    <div class="skills">
+
+        {% for role in career_recommendation["Other Roles"] %}
+
+            <div class="skill-box">
+
+                {{ role }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <h3>Skills To Learn</h3>
+
+    <div class="skills">
+
+        {% for skill in career_recommendation["Next Skills"] %}
+
+            <div class="skill-box">
+
+                {{ skill }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <h3>Recommended Certifications</h3>
+
+    <ul class="modern-list">
+
+        {% for cert in career_recommendation["Certifications"] %}
+
+            <li>{{ cert }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    <hr>
+
+    <h3>Career Roadmap</h3>
+
+    <div class="roadmap">
+
+        {% for step in career_recommendation["Roadmap"] %}
+
+            <div class="roadmap-step">
+
+                {{ step }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- Suggestions -->
+
+    <div class="card">
 
         <h2>AI Suggestions</h2>
 
-        <ul>
+        <ul class="modern-list">
 
             {% for suggestion in suggestions %}
 
@@ -103,89 +436,128 @@
 
         </ul>
 
-        <hr>
+    </div>
 
-        <h2>Resume Analysis Chart</h2>
+    <!-- Chart -->
 
-        <div style="width: 600px; margin: auto;">
+    <div class="card">
 
-            <canvas id="resumeChart"></canvas>
+        <h2>Resume Analytics</h2>
 
-        </div>
+        <canvas id="resumeChart"></canvas>
 
-        <script>
+    </div>
 
-            const ctx = document.getElementById('resumeChart').getContext('2d');
+    <script>
 
-            const resumeChart = new Chart(ctx, {
+        const ctx = document.getElementById('resumeChart').getContext('2d');
 
-                type: 'bar',
+        new Chart(ctx, {
 
-                data: {
+            type: 'bar',
 
-                    labels: [
-                        'ATS Score',
-                        'Match Score',
-                        'Skills Found'
-                    ],
+            data: {
 
-                    datasets: [{
+                labels: [
 
-                        label: 'Resume Analysis',
+                    'ATS',
+                    'Career',
+                    'Match',
+                    'Complete'
 
-                        data: [
-                            {{ ats_score }},
-                            {{ match_score }},
-                            {{ skills|length }}
-                        ]
+                ],
 
-                    }]
+                datasets: [{
+
+                    label: 'Resume Analysis',
+
+                    data: [
+
+                        {{ ats_score }},
+                        {{ career_score }},
+                        {{ match_score }},
+                        {{ completeness }}
+
+                    ]
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        display: false
+
+                    }
+
                 },
 
-                options: {
+                scales: {
 
-                    responsive: true,
+                    y: {
 
-                    scales: {
+                        beginAtZero: true,
 
-                        y: {
+                        max: 100
 
-                            beginAtZero: true,
-                            max: 100
-
-                        }
                     }
+
                 }
-            });
 
-        </script>
+            }
 
-        <hr>
+        });
+
+    </script>
+
+    <!-- Download -->
+
+    <div class="card">
 
         <a href="/download-report">
 
-            <button>
+            <button type="button">
+
                 Download Report
+
             </button>
 
         </a>
 
-        <hr>
+    </div>
+
+    <!-- Resume Text -->
+
+    <div class="card">
 
         <h2>Extracted Resume Text</h2>
 
-        <p>{{ text }}</p>
+        <div class="resume-text">
+
+            {{ text }}
+
+        </div>
 
     </div>
 
-    <footer style="text-align:center;
-                   margin-top:40px;
-                   padding:20px;
-                   color:gray;">
+</div>
 
-        Developed by Bhavesh Chougule
+<footer>
 
-    </footer>
+    <p>
+
+        Developed by <strong>Bhavesh Chougule</strong> |
+        AI Career Assistant
+
+    </p>
+
+</footer>
 
 </body>
 
